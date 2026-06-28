@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Do You Love Me ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+overflow:hidden;
+
+background:linear-gradient(135deg,#ffd6df,#ffe9ee);
+
+}
+
+.container{
+
+width:92%;
+
+max-width:430px;
+
+background:#fff;
+
+padding:30px;
+
+border-radius:30px;
+
+box-shadow:0 15px 40px rgba(0,0,0,.12);
+
+text-align:center;
+
+position:relative;
+
+overflow:hidden;
+
+}
+
+.gifBox{
+
+height:180px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+.gifBox img{
+
+width:170px;
+
+height:170px;
+
+object-fit:contain;
+
+transition:.3s;
+
+}
+
+h1{
+
+margin-top:10px;
+
+font-size:30px;
+
+font-weight:700;
+
+color:#333;
+
+min-height:90px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+line-height:1.4;
+
+}
+
+p{
+
+margin-top:10px;
+
+font-size:17px;
+
+color:#666;
+
+min-height:45px;
+
+}
+
+.btnBox{
+
+margin-top:25px;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+gap:20px;
+
+position:relative;
+
+height:70px;
+
+}
+
+button{
+
+width:120px;
+
+height:52px;
+
+border:none;
+
+border-radius:50px;
+
+font-size:18px;
+
+font-weight:600;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+#yes{
+
+background:#ff4d6d;
+
+color:white;
+
+box-shadow:0 10px 25px rgba(255,77,109,.35);
+
+}
+
+#yes:hover{
+
+transform:scale(1.08);
+
+}
+
+#no{
+
+background:#ececec;
+
+color:#333;
+
+position:absolute;
+
+right:0;
+
+}
+
+@media(max-width:500px){
+
+.container{
+
+padding:25px;
+
+}
+
+h1{
+
+font-size:24px;
+
+min-height:80px;
+
+}
+
+button{
+
+width:105px;
+
+height:48px;
+
+font-size:16px;
+
+}
+
+.gifBox{
+
+height:160px;
+
+}
+
+.gifBox img{
+
+width:150px;
+
+height:150px;
+
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="gifBox">
+
+<img id="gif" src="assets/gif0.gif">
+
+</div>
+
+<h1 id="title">
+
+Do you love me? 🥺
+
+</h1>
+
+<p id="subtitle">
+
+My heart is all yours ❤️
+
+</p>
+
+<div class="btnBox">
+
+<button id="yes">
+
+Yes ❤️
+
+</button>
+
+<button id="no">
+
+No 😅
+
+</button>
+
+</div>
+
+</div>
+
+<script>
+  const gif = document.getElementById("gif");
+const title = document.getElementById("title");
+const subtitle = document.getElementById("subtitle");
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const btnBox = document.querySelector(".btnBox");
+
+const dialogs = [
+
+{
+title:"Please think again 🥺",
+sub:"Don't break my heart 💔",
+gif:"assets/gif1.gif"
+},
+
+{
+title:"Ek baar aur soch lo 🥹",
+sub:"Main wait kar raha hoon ❤️",
+gif:"assets/gif2.gif"
+},
+
+{
+title:"Sach me No? 😭",
+sub:"Itna bhi kya gussa...",
+gif:"assets/gif3.gif"
+},
+
+{
+title:"Ab maan bhi jao 😩",
+sub:"Kitna bhagaogi mujhe 😂",
+gif:"assets/gif4.gif"
+},
+
+{
+title:"Last Chance ❤️",
+sub:"Please Yes kar do 🥹",
+gif:"assets/gif5.gif"
+}
+
+];
+
+let index = 0;
+
+dialogs.forEach(item=>{
+
+const img=new Image();
+
+img.src=item.gif;
+
+});
+
+function moveButton(){
+
+const box=btnBox.getBoundingClientRect();
+
+const btn=no.getBoundingClientRect();
+
+const maxX=box.width-btn.width;
+
+const maxY=150;
+
+const x=Math.random()*maxX;
+
+const y=Math.random()*maxY;
+
+no.style.left=x+"px";
+
+no.style.top=y+"px";
+
+}
+
+function nextDialog(){
+
+if(index<dialogs.length){
+
+title.innerHTML=dialogs[index].title;
+
+subtitle.innerHTML=dialogs[index].sub;
+
+gif.src=dialogs[index].gif;
+
+index++;
+
+}
+
+moveButton();
+
+}
+
+no.addEventListener("mouseenter",nextDialog);
+
+no.addEventListener("touchstart",function(e){
+
+e.preventDefault();
+
+nextDialog();
+
+});
+
+no.addEventListener("click",function(e){
+
+e.preventDefault();
+
+nextDialog();
+
+});
+
+yes.addEventListener("click",function(){
+
+gif.src="assets/yes.gif";
+
+title.innerHTML="I knew it ❤️🥰";
+
+subtitle.innerHTML="Love You Forever 💖";
+
+btnBox.style.display="none";
+
+createHearts();
+
+});
+
+function createHearts(){
+
+for(let i=0;i<40;i++){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="❤️";
+
+heart.style.position="fixed";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.top="100vh";
+
+heart.style.fontSize=(20+Math.random()*20)+"px";
+
+heart.style.transition="4s linear";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+
+heart.style.transform="translateY(-120vh)";
+
+heart.style.opacity="0";
+
+},50);
+
+setTimeout(()=>{
+
+heart.remove();
+
+},4000);
+
+}
+
+}
